@@ -1,0 +1,194 @@
+:root {
+  color-scheme: light dark;
+  --ink: #1d1f23;
+  --muted: #5f6670;
+  --paper: #f6f4ef;
+  --card: #ffffff;
+  --line: #ddd8cc;
+  --accent: #23473b;
+  --member-bubble: #23473b;
+  --member-text: #ffffff;
+  --club-bubble: #ece8de;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ecebe6;
+    --muted: #a4a9b0;
+    --paper: #15171a;
+    --card: #1e2125;
+    --line: #33373d;
+    --accent: #7fbfa6;
+    --member-bubble: #2f5c4c;
+    --club-bubble: #2a2e33;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(18rem, 30rem);
+  gap: 2.5rem;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1rem;
+  }
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.intro p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+select,
+input {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  margin-top: 1.25rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.planner {
+  font-size: 0.9rem;
+}
+
+.examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.examples button {
+  padding: 0.35rem 0.6rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: min(42rem, 80vh);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.log {
+  flex: 1;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 1rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.bubble.member {
+  align-self: flex-end;
+  background: var(--member-bubble);
+  color: var(--member-text);
+  border-bottom-right-radius: 0.3rem;
+}
+
+.bubble.club {
+  align-self: flex-start;
+  background: var(--club-bubble);
+  border-bottom-left-radius: 0.3rem;
+}
+
+.bubble.note {
+  align-self: center;
+  max-width: 100%;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.composer input {
+  margin: 0;
+}

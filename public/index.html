@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Club concierge simulator</title>
+    <link rel="stylesheet" href="/simulator.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="intro">
+        <h1>Club concierge</h1>
+        <p>
+          This page sends messages through the same pipeline as the Twilio webhook: deduplication by message id,
+          per-number ordering, the planner and the club tools. Only the delivery differs: the reply comes back to this
+          page instead of going out as an SMS.
+        </p>
+        <label for="member">Text as</label>
+        <select id="member"></select>
+        <p class="planner">Planner: <strong id="planner">loading</strong></p>
+        <h2>Try</h2>
+        <ul id="examples" class="examples">
+          <li><button type="button">table for 4 Friday 8pm</button></li>
+          <li><button type="button">what's on</button></li>
+          <li><button type="button">RSVP yes to the wine tasting</button></li>
+          <li><button type="button">add Sam Lee to my guest list for the gala</button></li>
+          <li><button type="button">my bookings</button></li>
+          <li><button type="button">cancel my table</button></li>
+        </ul>
+        <button type="button" id="resend" class="secondary" disabled>Resend last message with the same id</button>
+      </section>
+
+      <section class="phone" aria-label="Conversation">
+        <ol id="log" class="log" aria-live="polite"></ol>
+        <form id="composer" class="composer">
+          <input id="text" name="text" autocomplete="off" maxlength="1000" placeholder="Text the concierge" required />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/simulator.js"></script>
+  </body>
+</html>
